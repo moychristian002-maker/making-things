@@ -1,8 +1,10 @@
-// Project article page: project.html?p=<folder>. Data comes from projects.js.
+// Project page: project.html?p=<folder>. Data comes from projects.js.
+// Sketchbook look: photos are white prints, each with a small, stable tilt (--tilt) and
+// some with a strip of tape; the project's color is only an accent (tape, underlines).
 const slug = new URLSearchParams(location.search).get("p");
 const pos = Math.max(0, projects.findIndex((p) => p.folder === slug));
 const p = projects[pos];
-const [bg, ink] = colorWorlds[p.folder] || ["#ffffff", "#000000"];
+const accent = (colorWorlds[p.folder] || [])[1] || "#8a5a2b";
 const src = (file) => `images/${p.folder}/${file}`;
 const caption = (file) => (p.captions || {})[file] || "";
 const tileLabel = (file) => (p.labels || {})[file] || "";
@@ -10,28 +12,17 @@ const tileLabel = (file) => (p.labels || {})[file] || "";
 // matching "-poster.jpg" still that shows while it loads.
 const isVideo = (file) => /\.mp4$/i.test(file);
 const poster = (file) => src(file.replace(/\.mp4$/i, "-poster.jpg"));
+// A small tilt between -1.5° and 1.5°, always the same for the same photo.
+const tiltFor = (n, scale = 1) => `${((((n * 37) % 7) - 3) * 0.5 * scale).toFixed(2)}deg`;
 
-// The page takes on the project's color world (applied with a fade by fade.js).
-document.title = `${p.title} — Christian Moy`;
+document.title = `${p.title} · Making Things · Christian Moy`;
+document.body.style.setProperty("--accent", accent);
 
-// `pageCover` (optional) is a different cover for this page only, e.g. a wide version of a
-// logo; the homepage keeps the 3:4 one in `images`.
-document.getElementById("hero-img").src = src(p.pageCover || p.images[0]);
-document.getElementById("hero-img").alt = p.title;
+const hero = document.getElementById("hero-img");
+hero.src = src(p.pageCover || p.images[0]);
+hero.alt = p.title;
 document.getElementById("title").textContent = p.title;
 document.getElementById("subtitle").textContent = p.tag;
-
-// A title with one very long word (e.g. "TEDxNortheasternLDN") can't wrap, so it
-// shrinks just enough to fit its column. Re-checked once fonts load and on resize.
-const fitTitle = () => {
-  const h = document.getElementById("title");
-  h.style.fontSize = "";
-  const over = h.scrollWidth / h.clientWidth;
-  if (over > 1.01) h.style.fontSize = `${parseFloat(getComputedStyle(h).fontSize) / over * 0.97}px`;
-};
-fitTitle();
-if (document.fonts) document.fonts.ready.then(fitTitle);
-addEventListener("resize", fitTitle);
 
 const body = document.getElementById("body");
 (descriptions[p.folder] || "").split("\n\n").filter(Boolean).forEach((para) => {
@@ -40,7 +31,7 @@ const body = document.getElementById("body");
   body.appendChild(el);
 });
 
-// Optional facts (course, professor, materials), shown as a short list under the write-up.
+// Title, date, materials and tools, typed on an index card beside the cover.
 const details = document.getElementById("details");
 (p.details || []).forEach(([term, value]) => {
   const dt = document.createElement("dt");
@@ -49,20 +40,28 @@ const details = document.getElementById("details");
   dd.textContent = value;
   details.append(dt, dd);
 });
-if (p.details) details.hidden = false;
+if (p.details) details.closest(".index-card").hidden = false;
 
-// Remaining images become the gallery; each opens full-size. A project can split
-// them into labeled `sections` (e.g. process vs. the finished piece).
+// Sections: a typed "step 01" and a handwritten label, then words and/or photos.
 const sections = document.getElementById("sections");
 const groups = p.sections || [["process & details", p.images.slice(1)]];
 let sideCount = 0;
+let step = 0;
+let tileCount = 0;
+const makeHeading = (label) => {
+  const h = document.createElement("h2");
+  h.className = "article-label";
+  step += 1;
+  h.innerHTML = `<span class="step typed">step ${String(step).padStart(2, "0")}</span><span class="label hand scribble"></span>`;
+  h.querySelector(".label").textContent = label;
+  return h;
+};
+
 groups.forEach(([label, files, text, style]) => {
   if (!files.length && !text) return;
-  const heading = document.createElement("h2");
-  heading.className = "article-label";
-  heading.textContent = label;
-  // A "side" section puts its words beside its photos (text and photos swap sides from
-  // one such section to the next); on narrow screens they stack again.
+  const heading = makeHeading(label);
+  // A "side" section puts its words (as a note) beside its photos; the sides swap from one
+  // such section to the next, and stack again on narrow screens.
   const side = style === "side" && text && files.length;
   let textHost = sections;
   let target = sections;
@@ -78,21 +77,21 @@ groups.forEach(([label, files, text, style]) => {
   } else {
     sections.appendChild(heading);
   }
-  // Optional words for the section (paragraphs split by a blank line, line breaks kept).
   if (text) {
-    const body = document.createElement("div");
-    body.className = style && !side ? `section-text ${style}` : "section-text";
+    const words = document.createElement("div");
+    words.className = style && !side ? `section-text ${style}` : "section-text";
+    if (side) words.style.setProperty("--tilt", tiltFor(step, 0.6));
     text.split("\n\n").forEach((para) => {
       const el = document.createElement("p");
       el.textContent = para;
-      body.appendChild(el);
+      words.appendChild(el);
     });
-    textHost.appendChild(body);
+    textHost.appendChild(words);
   }
+
   // Two columns; with an odd count, the last photo sits centered on its own row below.
   // Pairs of cropped photos share the square grid. A pair that includes an uncropped
-  // image (a drawing, logo or board, or any photo in a "natural" project) becomes one
-  // row of equal height instead, so photos of different shapes still line up.
+  // image (a drawing, board or video) becomes one row of equal height instead.
   const isWhole = (file) => p.fit === "natural" || (p.crop || {})[file] === "whole";
   const paired = files.length % 2 ? files.slice(0, -1) : files;
   const last = files.length % 2 ? files.slice(-1) : [];
@@ -105,26 +104,29 @@ groups.forEach(([label, files, text, style]) => {
     else rows.push({ files: pair, row });
   }
   if (last.length) rows.push({ files: last, single: true });
-  // A "line" section puts everything in one equal-height row (e.g. the volleyball reels).
+  // A "line" section puts everything in one equal-height row.
   if (style === "line") rows.splice(0, rows.length, { files, row: true });
   rows.forEach(({ files: group, row, single }) => {
     const natural = row || (single && p.fit === "natural");
     const gallery = document.createElement("div");
     gallery.className = single ? "article-gallery single" : "article-gallery";
     if (natural) gallery.classList.add("natural", single ? "natural-single" : "natural-row");
-    if (style === "small") gallery.classList.add("small"); // e.g. phone-shaped reels, kept compact
+    if (style === "small") gallery.classList.add("small");
     if (style === "line") gallery.classList.add("line");
     group.forEach((file) => {
       const i = p.images.indexOf(file);
-      // Long videos with sound (`play: { "file.mp4": "click" }`) don't autoplay: they show
-      // their poster with player controls and play in place, with sound, when clicked.
+      // Long videos with sound (`play: { "file.mp4": "click" }`) show their poster with
+      // player controls and play in place, with sound, when clicked.
       const clickToPlay = isVideo(file) && (p.play || {})[file] === "click";
-      // `open: { "file.jpg": "doc.pdf#page=2" }` makes a tile a link that opens a document
-      // (e.g. an essay's pages) in a new tab, readable and zoomable, instead of the lightbox.
+      // `open: { "file.jpg": "doc.pdf#page=2" }` makes a tile a link that opens a document.
       const openUrl = (p.open || {})[file];
       const b = document.createElement(openUrl ? "a" : clickToPlay ? "div" : "button");
-      if (clickToPlay) b.className = "tile";
-      if (openUrl) { b.className = "doc-page"; b.href = src(openUrl); b.target = "_blank"; b.rel = "noopener"; }
+      b.className = "print";
+      if (clickToPlay) b.classList.add("tile");
+      if (openUrl) { b.classList.add("doc-page"); b.href = src(openUrl); b.target = "_blank"; b.rel = "noopener"; }
+      tileCount += 1;
+      b.style.setProperty("--tilt", tiltFor(tileCount, isVideo(file) ? 0.3 : 1));
+      if (tileCount % 3 === 1 && !isVideo(file)) b.classList.add("taped");
       const crop = (p.crop || {})[file];
       if (isWhole(file)) b.classList.add("whole");
       const media = clickToPlay
@@ -132,7 +134,7 @@ groups.forEach(([label, files, text, style]) => {
         : isVideo(file)
         ? `<video src="${src(file)}" poster="${poster(file)}" muted loop autoplay playsinline preload="metadata" aria-label="${p.title}, video ${i + 1}"></video>`
         : `<img src="${src(file)}" alt="${p.title}, image ${i + 1}" loading="lazy">`;
-      b.innerHTML = `${media}${tileLabel(file) ? `<span class="tile-label">${tileLabel(file)}</span>` : ""}${caption(file) ? `<span class="caption">${caption(file)}</span>` : ""}`;
+      b.innerHTML = `${media}${tileLabel(file) ? `<span class="tile-label hand">${tileLabel(file)}</span>` : ""}${caption(file) ? `<span class="caption hand">${caption(file)}</span>` : ""}`;
       if (crop && crop !== "whole") b.firstElementChild.style.objectPosition = crop;
       if (natural) {
         // Width in the row is proportional to the photo's shape, so heights match.
@@ -148,73 +150,42 @@ groups.forEach(([label, files, text, style]) => {
     });
     target.appendChild(gallery);
   });
+
+  // Books placed right after this section (e.g. the Loose Ends essay).
+  (p.booklets || []).filter((bk) => bk.after === label).forEach((bk) => sections.appendChild(makeBooklet(bk)));
 });
 document.querySelector(".article-hero").addEventListener("click", () => openAt(0));
 
-// Video: a YouTube video shown as its thumbnail with a play button. The player (a
-// standard YouTube embed) only loads once someone clicks play. Videos whose owner has
-// turned off embedding (`embed: false`) open on YouTube in a new tab instead.
-if (p.video && p.video.youtube) {
-  const id = p.video.youtube;
-  const watchUrl = `https://www.youtube.com/watch?v=${id}`;
-  const embed = p.video.embed !== false;
-  const heading = document.createElement("h2");
-  heading.className = "article-label";
-  heading.textContent = p.video.label || "watch";
-  const box = document.createElement(embed ? "button" : "a");
-  box.className = "yt";
-  if (!embed) { box.href = watchUrl; box.target = "_blank"; box.rel = "noopener"; }
-  box.setAttribute("aria-label", `${embed ? "Play" : "Watch on YouTube"}: ${p.video.caption || p.title}`);
-  box.innerHTML = `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true"></span>`;
-  if (embed) box.addEventListener("click", () => {
-    const frame = document.createElement("iframe");
-    // YouTube needs to know which site embeds the player (else "error 153"), so send the origin.
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}`;
-    frame.title = p.video.caption || p.title;
-    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    frame.allowFullscreen = true;
-    const holder = document.createElement("div");
-    holder.className = "yt";
-    holder.appendChild(frame);
-    box.replaceWith(holder);
-  }, { once: true });
-  const caption = document.createElement("p");
-  caption.className = "yt-caption";
-  caption.innerHTML = `${p.video.caption ? `${p.video.caption.replace(/</g, "&lt;")} · ` : ""}<a href="${watchUrl}" target="_blank" rel="noopener">${embed ? "open on YouTube" : "plays on YouTube"}</a>`;
-  const wrap = document.createElement("section");
-  wrap.className = "video";
-  wrap.append(heading, box, caption);
-  sections.appendChild(wrap);
-}
+// The end-of-page booklet (e.g. the Flânerie journal).
+if (p.booklet) sections.appendChild(makeBooklet({ label: p.bookletLabel || "the booklet", pages: p.booklet }));
 
-// Booklet: a project's original presentation at the end of the page, shown as an open
-// book. Each image is a two-page spread; a portrait image (the cover) is a single page
-// on the right. Turning flips one page over the spine: the right page going forward,
-// the left page going back. Turn with the arrows, by clicking the left or right page,
-// with the arrow keys, or by swiping.
-if (p.booklet) {
-  const files = p.booklet;
+// Booklet: an open book you can page through. Each image is a two-page spread, or, with
+// `pair: true`, a single page that is paired with the next into a spread (the first page
+// sits alone on the right, like a front cover). A portrait image without `pair` is a
+// single page on the right. Turning flips one page over the spine: the right page going
+// forward, the left page going back. Turn with the arrows, by clicking the left or right
+// page, with the arrow keys, or by swiping.
+function makeBooklet({ label, pages, pair = false, pdf, note }) {
   const wrap = document.createElement("section");
-  wrap.className = "booklet";
-  // A one-line how-to above the book, worded for touch screens or a mouse.
+  wrap.className = pair ? "booklet book" : "booklet";
   const touch = matchMedia("(hover: none)").matches;
   const hint = touch
     ? "Tap the right page to turn forward and the left page to go back, or swipe."
     : "Click the right page to turn forward and the left page to go back, or use the arrows below.";
   wrap.innerHTML = `
-    <h2 class="article-label">${p.bookletLabel || "the booklet"}</h2>
-    <p class="booklet-hint">${hint}</p>
+    ${label ? `<h3 class="booklet-title hand">${label}</h3>` : ""}
+    ${note ? `<p class="booklet-note hand">${note}</p>` : ""}
+    <p class="booklet-hint typed">${hint}</p>
     <div class="booklet-stage" tabindex="0" role="region" aria-label="Booklet: use the arrow keys to turn pages">
       <div class="booklet-half l"></div>
       <div class="booklet-half r"></div>
     </div>
-    <div class="booklet-controls">
-      <button class="booklet-prev" aria-label="Previous page">&lsaquo;</button>
+    <div class="booklet-controls typed">
+      <button class="booklet-prev" aria-label="Previous page">&larr;</button>
       <span class="booklet-count"></span>
-      <button class="booklet-next" aria-label="Next page">&rsaquo;</button>
-    </div>`;
-  sections.appendChild(wrap);
+      <button class="booklet-next" aria-label="Next page">&rarr;</button>
+    </div>
+    ${pdf ? `<p class="booklet-pdf typed"><a href="${src(pdf)}" target="_blank" rel="noopener">read the full essay (PDF) &nearr;</a></p>` : ""}`;
 
   const stage = wrap.querySelector(".booklet-stage");
   const left = wrap.querySelector(".booklet-half.l");
@@ -223,45 +194,42 @@ if (p.booklet) {
   const prevBtn = wrap.querySelector(".booklet-prev");
   const nextBtn = wrap.querySelector(".booklet-next");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const single = files.map(() => false);
+  let spreads = []; // [{ l: half | null, r: half | null }], half = { file, size, pos }
   let at = 0;
   let busy = false;
 
-  // Paint one side of a spread onto an element (empty for the blank side of a single page).
-  const paint = (el, i, side) => {
-    const blank = single[i] && side === "l";
-    el.classList.toggle("filled", !blank);
-    el.style.backgroundImage = blank ? "" : `url("${src(files[i])}")`;
-    el.style.backgroundSize = single[i] ? "100% 100%" : "200% 100%";
-    el.style.backgroundPosition = side === "l" ? "left center" : "right center";
+  const paint = (el, half) => {
+    el.classList.toggle("filled", !!half);
+    el.style.backgroundImage = half ? `url("${src(half.file)}")` : "";
+    el.style.backgroundSize = half ? half.size : "";
+    el.style.backgroundPosition = half ? half.pos : "";
   };
-  const show = (i) => { paint(left, i, "l"); paint(right, i, "r"); };
+  const show = (i) => { paint(left, spreads[i].l); paint(right, spreads[i].r); };
   const status = () => {
-    count.textContent = `${at + 1} / ${files.length}`;
+    count.textContent = spreads.length ? `${at + 1} / ${spreads.length}` : "";
     prevBtn.disabled = at === 0;
-    nextBtn.disabled = at === files.length - 1;
+    nextBtn.disabled = at >= spreads.length - 1;
   };
-
   const turn = (dir) => {
     const to = at + dir;
-    if (busy || to < 0 || to >= files.length) return;
+    if (busy || to < 0 || to >= spreads.length) return;
     const from = at;
     at = to;
     status();
     if (still) { show(to); return; }
     busy = true;
-    // The page that turns: front shows where we are, back shows where we land.
+    // The page that turns: its front shows where we are, its back where we land.
     const leaf = document.createElement("div");
     leaf.className = `booklet-leaf ${dir > 0 ? "forward" : "back"}`;
     leaf.innerHTML = `<div class="front"></div><div class="back"></div>`;
     if (dir > 0) {
-      paint(leaf.firstChild, from, "r");
-      paint(leaf.lastChild, to, "l");
-      paint(right, to, "r"); // revealed under the turning page
+      paint(leaf.firstChild, spreads[from].r);
+      paint(leaf.lastChild, spreads[to].l);
+      paint(right, spreads[to].r); // revealed under the turning page
     } else {
-      paint(leaf.firstChild, from, "l");
-      paint(leaf.lastChild, to, "r");
-      paint(left, to, "l");
+      paint(leaf.firstChild, spreads[from].l);
+      paint(leaf.lastChild, spreads[to].r);
+      paint(left, spreads[to].l);
     }
     stage.appendChild(leaf);
     leaf.addEventListener("animationend", () => { show(to); leaf.remove(); busy = false; }, { once: true });
@@ -286,21 +254,37 @@ if (p.booklet) {
     touchX = null;
   });
 
-  // Load every page up front (they're small) to learn which are single pages, and give
-  // the open book the shape of this journal's spreads.
+  // Load every page first to learn its shape, then build the spreads and give the open
+  // book the shape of one spread.
   const sizes = [];
-  Promise.all(files.map((f, i) => new Promise((done) => {
+  Promise.all(pages.map((f, i) => new Promise((done) => {
     const img = new Image();
-    img.onload = () => { single[i] = img.naturalWidth < img.naturalHeight; sizes[i] = [img.naturalWidth, img.naturalHeight]; done(); };
+    img.onload = () => { sizes[i] = [img.naturalWidth, img.naturalHeight]; done(); };
     img.onerror = done;
     img.src = src(f);
   }))).then(() => {
-    const spread = sizes.find((s, i) => s && !single[i]);
-    if (spread) stage.style.aspectRatio = `${spread[0]} / ${spread[1]}`;
+    const page = (file) => ({ file, size: "100% 100%", pos: "center" });
+    if (pair) {
+      spreads.push({ l: null, r: page(pages[0]) });
+      for (let k = 1; k < pages.length; k += 2) spreads.push({ l: page(pages[k]), r: pages[k + 1] ? page(pages[k + 1]) : null });
+      const s = sizes[0];
+      if (s) stage.style.aspectRatio = `${s[0] * 2} / ${s[1]}`;
+    } else {
+      spreads = pages.map((file, i) => {
+        const s = sizes[i];
+        const single = s && s[0] < s[1];
+        return single
+          ? { l: null, r: page(file) }
+          : { l: { file, size: "200% 100%", pos: "left center" }, r: { file, size: "200% 100%", pos: "right center" } };
+      });
+      const spread = sizes.find((s) => s && s[0] >= s[1]);
+      if (spread) stage.style.aspectRatio = `${spread[0]} / ${spread[1]}`;
+    }
     show(at);
     status();
   });
   status();
+  return wrap;
 }
 
 // Previous / next project links.
@@ -309,9 +293,9 @@ const next = projects[(pos + 1) % projects.length];
 const prevLink = document.getElementById("prev-link");
 const nextLink = document.getElementById("next-link");
 prevLink.href = `project.html?p=${prev.folder}`;
-prevLink.innerHTML = `<span>previous</span>${prev.title}`;
+prevLink.innerHTML = `<span class="typed">previous</span><span class="hand">&larr; ${prev.title}</span>`;
 nextLink.href = `project.html?p=${next.folder}`;
-nextLink.innerHTML = `<span>next</span>${next.title}`;
+nextLink.innerHTML = `<span class="typed">next</span><span class="hand">${next.title} &rarr;</span>`;
 
 // Lightbox
 const lightbox = document.getElementById("lightbox");
@@ -319,8 +303,6 @@ const lbImg = document.getElementById("lb-img");
 const lbVideo = document.getElementById("lb-video");
 const lbCount = document.getElementById("lb-count");
 const lbCaption = document.getElementById("lb-caption");
-lightbox.style.setProperty("--lb-bg", bg);
-lightbox.style.setProperty("--lb-ink", ink);
 let index = 0;
 
 function openAt(i) {
@@ -355,20 +337,19 @@ function show() {
   lbCaption.textContent = tileLabel(p.images[index]) || caption(p.images[index]);
 }
 
-function step(n) {
+function step1(n) {
   index = (index + n + p.images.length) % p.images.length;
   show();
 }
 
 lightbox.querySelector(".lb-close").addEventListener("click", close);
-lightbox.querySelector(".lb-prev").addEventListener("click", () => step(-1));
-lightbox.querySelector(".lb-next").addEventListener("click", () => step(1));
+lightbox.querySelector(".lb-prev").addEventListener("click", () => step1(-1));
+lightbox.querySelector(".lb-next").addEventListener("click", () => step1(1));
 lightbox.addEventListener("click", (e) => { if (e.target === lightbox) close(); });
 
 document.addEventListener("keydown", (e) => {
   if (lightbox.hidden) return;
   if (e.key === "Escape") close();
-  if (e.key === "ArrowLeft") step(-1);
-  if (e.key === "ArrowRight") step(1);
+  if (e.key === "ArrowLeft") step1(-1);
+  if (e.key === "ArrowRight") step1(1);
 });
-

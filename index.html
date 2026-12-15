@@ -3,77 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Christian Moy — Making Things</title>
-  <meta name="description" content="Christian Moy's portfolio for ARTF1111 Making Things, Fall 2026, Northeastern University: process and final work for Flânerie, Objects, Place and Speculate.">
+  <title>Making Things · Christian Moy</title>
+  <meta name="description" content="Christian Moy's sketchbook portfolio for ARTF1111 Making Things, Fall 2026, Northeastern University: process and final work for Flânerie, Objects, Place and Speculate.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Antic&family=MuseoModerno:wght@500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261215c">
-  <script>try{var f=JSON.parse(sessionStorage.getItem("mt-page-fade"));if(f){var r=document.documentElement;r.style.setProperty("--page-bg",f[0]);r.style.setProperty("--page-ink",f[1]);r.classList.add("entering")}}catch(e){}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Courier+Prime:wght@400;700&family=Work+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/christian-hand.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261215d">
 </head>
-<body>
+<body class="home">
   <header class="site-header">
-    <a href="#top" class="logo">Christian Moy</a>
-    <nav>
-      <a href="#intro">About</a>
-      <a href="#work">Projects</a>
-      <a href="#reflection">Reflection</a>
+    <a href="#top" class="logo hand">christian moy</a>
+    <nav class="hand">
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#reflection">reflection</a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <h1 class="sr-only">Christian Moy — ARTF1111 Making Things</h1>
-      <div class="hero-strip">
-        <!-- The landing opens with this blurb; the filmstrip takes its place on "(View projects)" (strip.js) -->
-        <div class="intro" id="intro">
-          <span class="intro-label mono">(ARTF1111 Making Things · Fall 2026)</span>
-          <div class="intro-photos">
-            <img src="images/place/scanning-2.jpg" alt="Christian Moy scanning leaves hung from the ceiling" width="1200" height="1600">
-            <img src="images/speculate-loose-ends/painting-3.jpg" alt="Painting white branches onto a pair of jeans" width="1200" height="1600">
-          </div>
-          <div class="intro-text">
-            <p>This is my portfolio for Making Things at Northeastern University. Over the semester I made four projects, each with a different lab and a different set of tools: a photo journal from walks around Boston, laser-cut wood jerseys, a fall park built from 3D scans in virtual reality, and a pair of reworked jeans from a speculative future.</p>
-            <p>Each project shows its process, from sketches and prototypes to the final images, followed by my reflection on the semester.</p>
-          </div>
-          <button class="intro-go mono" id="intro-go">(View projects &rarr;)</button>
-        </div>
-        <div class="strip-caption" aria-live="polite">
-          <span class="strip-title" id="strip-title"></span>
-          <span class="strip-sub" id="strip-sub"></span>
-        </div>
-        <div class="strip" id="strip" tabindex="0" role="region" aria-roledescription="carousel" aria-label="All projects. Swipe, scroll sideways or use the arrow keys.">
-          <div class="strip-track" id="strip-track"></div>
-        </div>
+    <!-- Cover page of the sketchbook -->
+    <section class="cover" id="about">
+      <div class="cover-text">
+        <p class="cover-label typed">ARTF1111 &middot; Fall 2026 &middot; Northeastern University</p>
+        <h1 class="cover-title hand write-on">Making Things</h1>
+        <span class="cover-scribble" aria-hidden="true"></span>
+        <p>This is my portfolio for Making Things at Northeastern University. Over the semester I made four projects, each with a different lab and a different set of tools: a photo journal from walks around Boston, laser-cut wood jerseys, a fall park built from 3D scans in virtual reality, and a pair of reworked jeans from a speculative future.</p>
+        <p>Each project shows its process, from sketches and prototypes to the final images, followed by my reflection on the semester.</p>
+        <a class="cover-go hand" href="#projects">flip to the projects &darr;</a>
       </div>
-      <div class="hero-bottom mono">
-        <a href="#work" class="hb-center">(All projects &darr;)</a>
-        <a href="#reflection" class="hb-blurb">ARTF1111 Making Things, Northeastern University</a>
-        <p class="hb-links">
-          <a href="https://moychristian002-maker.github.io/my-website/">Main portfolio</a>
-          <a href="mailto:moychristian002@gmail.com" title="moychristian002@gmail.com">Email</a>
-        </p>
+      <div class="cover-photos">
+        <figure class="print taped cover-photo one" style="--tilt:-4deg; --accent:#6b3a1a">
+          <img src="images/place/scanning-2.jpg" alt="Christian Moy scanning leaves hung from the ceiling" width="1200" height="1600">
+        </figure>
+        <p class="cover-note hand note-one">scanning leaves<br>for Place</p>
+        <span class="cover-arrow arrow-one" aria-hidden="true"></span>
+        <figure class="print taped cover-photo two" style="--tilt:3deg; --accent:#22385c">
+          <img src="images/speculate-loose-ends/painting-3.jpg" alt="Painting white roots onto a pair of thrifted jeans" width="1200" height="1600">
+        </figure>
+        <p class="cover-note hand note-two">painting the roots<br>on Loose Ends</p>
+        <span class="cover-arrow arrow-two" aria-hidden="true"></span>
       </div>
     </section>
 
-    <section id="work" class="section">
-      <h2 class="section-title"><span class="mono">(02)</span> <span class="mono">Projects</span></h2>
-      <div class="grid" id="project-grid"></div>
+    <section id="projects" class="section">
+      <h2 class="section-head"><span class="step typed">01 &ndash; 04</span><span class="label hand scribble">the projects</span></h2>
+      <div class="cards" id="project-grid"></div>
     </section>
 
     <section id="reflection" class="section">
-      <h2 class="section-title"><span class="mono">(03)</span> <span class="mono">Written reflection</span></h2>
-      <div class="reflection">
+      <h2 class="section-head"><span class="step typed">the end</span><span class="label hand scribble">written reflection</span></h2>
+      <div class="notebook">
 
         <div class="reflect">
-          <h3 class="mono">How I grew</h3>
+          <h3 class="hand">how I grew</h3>
           <div class="reflect-text">
             <p>This semester, I think I found my niche as a designer, and I figured out what pushes me to create. I like to call what I do &ldquo;advanced arts and crafts.&rdquo; It&rsquo;s still hands-on making, but I&rsquo;ve learned to put real intention behind every choice, not just in this class but across all of my design projects.</p>
           </div>
         </div>
 
         <div class="reflect">
-          <h3 class="mono">New mediums</h3>
+          <h3 class="hand">new mediums</h3>
           <div class="reflect-text">
             <p>I also grew by working with mediums I had never used before. I had never worked in VR or AR, and I was shocked by what they could do. It definitely pushed me outside my comfort zone. I also enjoyed learning the laser cutter, which I found to be a very efficient way to make things.</p>
             <p>What I didn&rsquo;t care for was how lost I felt at the start of Place. Never have I ever been so confused on a project before. Gravity Sketch couldn&rsquo;t keep up when I copied too many leaves, and my footage came out shaky. I wish I had tested it more before my final iteration.</p>
@@ -81,34 +71,34 @@
         </div>
 
         <div class="reflect">
-          <h3 class="mono">My process</h3>
+          <h3 class="hand">my process</h3>
           <div class="reflect-text">
             <p>The biggest change was in my process. This semester taught me to be consistent: sketching constantly, rethinking how something should look, and planning instead of going on a whim. My final project showed this. It started as a satirical fast-fashion brand and went through several concepts before ending as one pair of thrifted jeans, with painted roots growing from the rips and a second layer added by a friend. Each version came from asking what I actually believed, not just what looked good.</p>
           </div>
         </div>
 
         <div class="reflect">
-          <h3 class="mono">What I learned</h3>
+          <h3 class="hand">what I learned</h3>
           <div class="reflect-text">
-            <ol class="reflect-list">
+            <ul class="checklist">
               <li>Working in VR and AR for the first time.</li>
               <li>Using the laser cutter.</li>
               <li>Speculative design: imagining possible futures to question the present.</li>
               <li>Building a consistent process of sketching, testing and revising.</li>
               <li>Collaborating on a piece by letting someone else add to my work, then responding to it.</li>
-            </ol>
+            </ul>
           </div>
         </div>
 
         <div class="reflect">
-          <h3 class="mono">Going forward</h3>
+          <h3 class="hand">going forward</h3>
           <div class="reflect-text">
             <p>I want to keep bringing intention into my custom clothing, and keep collaborating with other people on pieces. I&rsquo;m already using the laser cutter outside of class: the Senior Night plaques I made for Northeastern Women&rsquo;s Volleyball came straight out of what I learned in the Objects project.</p>
           </div>
         </div>
 
         <div class="reflect">
-          <h3 class="mono">About myself</h3>
+          <h3 class="hand">about myself</h3>
           <div class="reflect-text">
             <p>What I learned about myself is that I work best when I start from something real, like a garment, a flaw or my own research, and build meaning from there. I don&rsquo;t want to just make things that look cool. I want what I make to say something.</p>
           </div>
@@ -118,10 +108,13 @@
     </section>
   </main>
 
-  <script src="projects.js?v=20261215c"></script>
-  <script src="script.js?v=20261215c"></script>
-  <script src="strip.js?v=20261215c"></script>
-  <script src="fade.js?v=20261215c"></script>
-  <script src="effects.js?v=20261215c"></script>
+  <footer class="site-footer typed">
+    <span>Christian Moy &middot; ARTF1111 Making Things &middot; Fall 2026</span>
+    <span><a href="https://moychristian002-maker.github.io/my-website/">main portfolio</a> &middot; <a href="mailto:moychristian002@gmail.com">email</a></span>
+  </footer>
+
+  <script src="projects.js?v=20261215d"></script>
+  <script src="script.js?v=20261215d"></script>
+  <script src="sketch.js?v=20261215d"></script>
 </body>
 </html>
