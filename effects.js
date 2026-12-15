@@ -15,7 +15,7 @@
   // always lands on a visible card and nothing blinks on load.
   if (!reduceMotion && "IntersectionObserver" in window) {
     const targets = document.querySelectorAll(
-      ".card, .entry, .reflect, .section-title, .article-label, .section-text, .article-gallery > button, .booklet"
+      ".card, .entry, .reflect, .section-title, .article-label, .section-text, .article-gallery > button, .article-gallery > a, .booklet"
     );
     const pending = new Set();
     // Items that arrive together (a row) get a small stagger, left to right, top to bottom.

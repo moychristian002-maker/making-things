@@ -119,8 +119,12 @@ groups.forEach(([label, files, text, style]) => {
       // Long videos with sound (`play: { "file.mp4": "click" }`) don't autoplay: they show
       // their poster with player controls and play in place, with sound, when clicked.
       const clickToPlay = isVideo(file) && (p.play || {})[file] === "click";
-      const b = document.createElement(clickToPlay ? "div" : "button");
+      // `open: { "file.jpg": "doc.pdf#page=2" }` makes a tile a link that opens a document
+      // (e.g. an essay's pages) in a new tab, readable and zoomable, instead of the lightbox.
+      const openUrl = (p.open || {})[file];
+      const b = document.createElement(openUrl ? "a" : clickToPlay ? "div" : "button");
       if (clickToPlay) b.className = "tile";
+      if (openUrl) { b.className = "doc-page"; b.href = src(openUrl); b.target = "_blank"; b.rel = "noopener"; }
       const crop = (p.crop || {})[file];
       if (isWhole(file)) b.classList.add("whole");
       const media = clickToPlay
@@ -139,7 +143,7 @@ groups.forEach(([label, files, text, style]) => {
         else if (el.complete) fit(el.naturalWidth, el.naturalHeight);
         else el.addEventListener("load", () => fit(el.naturalWidth, el.naturalHeight));
       }
-      if (!clickToPlay) b.addEventListener("click", () => openAt(i));
+      if (!clickToPlay && !openUrl) b.addEventListener("click", () => openAt(i));
       gallery.appendChild(b);
     });
     target.appendChild(gallery);
