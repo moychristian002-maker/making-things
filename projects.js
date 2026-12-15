@@ -173,15 +173,6 @@ const projects = [
         pair: true,
         pdf: "essay-from-waste-to-wardrobe.pdf",
       },
-      {
-        after: "narrowing the idea: ReWear",
-        label: "my proposal",
-        note: "Project #4 Speculate, the ReWear proposal, Dec 2, 2026",
-        pages: ["proposal-page-1.jpg", "proposal-page-2.jpg", "proposal-page-3.jpg", "proposal-page-4.jpg", "proposal-page-5.jpg", "proposal-page-6.jpg"],
-        pair: true,
-        pdf: "proposal-rewear.pdf",
-        pdfLabel: "read the full proposal (PDF)",
-      },
     ],
   },
 ];
