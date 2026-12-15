@@ -120,32 +120,41 @@ const projects = [
     play: { "walkthrough.mp4": "click" },
   },
   {
-    title: "ReWear",
+    title: "Loose Ends",
     tag: "Project 4 · Speculate · Reworked Denim",
-    folder: "speculate-rewear",
+    folder: "speculate-loose-ends",
     details: [
       ["project", "04 · Speculate"],
       ["date", "December 2 – 15, 2026"],
-      ["materials", "thrifted jeans, paint (black, white, red and blue)"],
-      ["method", "drawn and painted by hand"],
+      ["made with", "a friend, who added the red, blue and black layer"],
+      ["materials", "thrifted ripped jeans from 2nd Street, a resale store; puffy fabric paint in white, red, blue and black"],
+      ["tools", "Pinterest board, digital mockups over a photo of the jeans, phone camera"],
     ],
     crop: { "final.jpg": "whole", "before-front.jpg": "whole", "before-back.jpg": "whole" },
     images: ["final.jpg"],
     sections: [
-      ["brainstorm", [], "I started from things I already like making (zines, custom and reworked clothes, photography) and gave each a \"what if\" that turns it into a thought experiment about the present, then placed each on the cone of plausibility:\n\nReWear: fashion stops making anything new, and every drop is reworked from thrifted clothes (preferable).\nCalm-Wear: employers issue lavender-infused shirts to keep workers calm and productive (probable).\nAn underground AR zine: print is surveilled, so zines hide their real message in AR layers (possible).\nA museum catalog from 2126: future archaeologists photograph 2026 objects and misread what they were for (possible)."],
-      ["research", [], "Helen Storey & Tony Ryan, Wonderland: dresses that dissolve in water, the way disposable packaging should. The garment itself performs the argument.\n\nSuzanne Lee, BioCouture: garments grown from bacterial cellulose, real wearable pieces as evidence that a different fashion system could exist.\n\nNear Future Laboratory, TBD Catalog: near-future products written with real product copy and prices, so the fiction reads as real.\n\nDunne & Raby, Speculative Everything: designed objects as props for thought experiments rather than products to sell.\n\nFrom my professor's feedback: the MIT Trashion Show, where Boston-area students make runway pieces from trash and recycled materials, and designers like EILEEN FISHER and Gabriela Hearst, who already remake old garments or work with deadstock."],
-      ["how the idea changed", [], "My first narrowed idea was Calm-Wear. I switched to ReWear because it builds on the custom clothing I already make, connects to my earlier research on textile waste and imagines a future I'd actually want.\n\nThe first version, ReWear Express, critiqued thrift turning into fast fashion, with a new bleached line every 7 days. After feedback, I dropped the weekly cycle, which felt unrealistic, and shifted from only critiquing to imagining a better future for fashion, including the people who make our clothes."],
-      ["the jeans, before", ["before-front.jpg", "before-back.jpg"]],
-      ["sketch", ["sketch-1.jpg", "sketch-2.jpg"], "I drew the branches straight onto the denim in black, growing them out of the rips that were already there, so the damage becomes part of the design.", "side"],
-      ["paint", ["painting-1.jpg", "painting-2.jpg", "painting-3.jpg"], "Then I painted over the lines in white, filling out each branch."],
-      ["details", ["detail-branches.jpg", "detail-rip.jpg", "detail-knee.jpg", "detail-star.jpg", "detail-waist-1.jpg", "detail-waist-2.jpg", "detail-leg.jpg"], "Red roots spread along the waistband and down one leg, with blue strokes and a black star by the pocket."],
-      ["final image", ["final.jpg"]],
+      ["starting point", [], "The prompt asked for a speculative design project: an object from a possible future that makes people question something about the present. My first ideas were really just things I like making: an AR zine, lavender-oil printed shirts, bubble-letter phrase paintings, bleached clothing and a photo book of objects. None of them were speculative yet, because none had a \"what if\" behind it.\n\nI worked each one into a thought experiment. The zine became a censored future where real messages hide in AR layers. The shirts became Calm-Wear, a lavender uniform employers issue to keep workers calm and productive. The photo book became a museum catalog from 2126, where future archaeologists misread everyday 2026 objects. Working through these taught me that speculative design isn't about the medium. It's about pushing something real one step further so people see it differently."],
+      ["sketching ideas and making them feel real", [], "I narrowed to clothing because it's what I already make. My first direction was ReWear Express, a fictional brand that buys out thrift stores, bleaches the clothes into each week's trend, and drops a new line every 7 days. It critiqued thrifting turning into fast fashion through hauls and resellers. To make it feel real, I planned hang tags showing the markup (\"Thrifted for $4, now $68\"), expiration dates on each line, and a drop calendar, borrowing Near Future Laboratory's TBD Catalog approach of using real marketing language.\n\nMy professor's feedback pushed me further: what is the future of fast fashion, and can it be sustainable for both the environment and the people who make the clothes? I realized the 7-day cycle was unrealistic and wasn't the point. The real issue was the gap between when clothes go out of style or get damaged and when they're actually worn out. I shifted from only critiquing to imagining a better future: clothes that would be thrown away get reworked instead.\n\nThe plan went from a five-piece drop to a single garment because of time. I sketched several concepts for that one piece:\n\nTrend to Regrowth: barcodes and hashtags breaking apart into sprouts. It felt too literal, using symbols everyone already uses for consumerism.\nRepair Manual: instruction marks around each rip, so the garment teaches the next owner how to fix it.\nLoose Ends: threads unraveling from each rip and tangling together, based on Buchanan's idea of wicked problems.\n\nI built a Pinterest board to define my aesthetic: fine line work, restraint, one or two high-contrast colors, stitches used as graphics, and marks that show a human hand."],
+      ["the jeans, before", ["before-front.jpg", "before-back.jpg"], "Thrifted ripped jeans from 2nd Street, a resale store: four rips on the front, a \"THE 90's\" fit label, and the resale tag still attached."],
+      ["placement mockups", ["sketch-1.jpg", "sketch-2.jpg"], "My prototypes were mostly concept and placement tests before paint touched the jeans. I drew mockups over photos of my jeans, first with flowing smoke-like lines and a red baseball stitch closing one rip, then a denser, more intricate unraveling version inspired by a coral-like puffy paint reference. These showed me where marks should start and how far they should spread.", "side"],
+      ["my roots", ["painting-1.jpg", "painting-2.jpg", "painting-3.jpg", "detail-branches.jpg"], "I painted white roots growing out of each of the four rips, starting right at the frayed edges so the real threads lead into the paint.\n\nI chose puffy paint over embroidery because it's faster, and with a few days left I needed a medium I could finish. It also raises off the fabric, so the marks read as physical, almost like stitching."],
+      ["collaboration", ["detail-star.jpg", "detail-knee.jpg"], "I handed the jeans to a friend, who added red branches, blue marks at the small rips near the pocket, and a black star.", "side"],
+      ["rework", ["detail-rip.jpg", "detail-waist-1.jpg"], "I went back over my friend's red to refine it, so their marks and mine sit together."],
+      ["what I learned and what changed", [], "Symbols weren't enough. Barcodes and hashtags said what everyone already says. The design got stronger once every mark started from something real on the garment: the rips.\n\nI questioned my own idea. I worried roots and regrowth were a cliché. What made the piece mine wasn't the motif alone but adding a second person's hand, which came straight from my essay on participatory design.\n\nScope had to shrink. A five-piece drop wasn't possible in the time I had. One piece done well says more than five rushed ones.\n\nCollaboration changed the design. My friend's marks are looser and different from mine. Instead of hiding that, I kept it visible, because shared making isn't uniform. Reworking their red became its own kind of negotiation."],
+      ["final images", ["final.jpg", "detail-waist-2.jpg", "detail-leg.jpg"]],
+      ["refining and reflecting", [], "This project changed shape more than any I've done. It started as a satire of a fast-fashion brand and ended as one pair of jeans made by two people. Each change came from asking what I actually believed rather than what sounded good in critique. Textile waste is a wicked problem with no single fix (Buchanan, 1992), so this piece doesn't claim to solve it. It shows one small, honest starting point: keeping something in circulation, and changing it together.\n\nIf I kept going, I would pass the jeans to more people, so each owner adds a layer and the garment becomes a record of everyone who kept it going."],
+      ["sources", [], "Buchanan, R. (1992). Wicked problems in design thinking. Design Issues, 8(2), 5–21.\n\nDissanayake, D. G. K., & Weerasinghe, D. U. (2021). Fabric waste recycling: A systematic review of methods, applications, and challenges. Materials Circular Economy, 3, Article 24.\n\nMoy, C. (2025). From waste to wardrobe: A participatory design intervention tackling textile waste. The Circular Thread: Design Perspectives, Issue 1.\n\nSpinuzzi, C. (2005). The methodology of participatory design. Technical Communication, 52(2), 163–174.", "bibliography"],
     ],
     captions: {
-      "before-front.jpg": "front",
+      "before-front.jpg": "as I bought them, with the resale tag still on",
       "before-back.jpg": "back",
-      "sketch-1.jpg": "branches drawn out from the rip",
-      "sketch-2.jpg": "branches drawn out from the rip",
+      "sketch-1.jpg": "placement mockup over a photo of the jeans",
+      "sketch-2.jpg": "placement mockup over a photo of the jeans",
+      "painting-3.jpg": "painting the white roots outward from each rip",
+      "detail-branches.jpg": "each root starts at the frayed edge, so the real threads lead into the paint",
+      "detail-star.jpg": "my friend's layer: blue marks at the small rips by the pocket and a black star",
+      "detail-rip.jpg": "my friend's red branches, which I went back over to refine",
+      "final.jpg": "Loose Ends, cuffed, with both of our layers",
     },
   },
 ];
@@ -161,7 +170,7 @@ const colorWorlds = {
   "flanerie": ["#eceee6", "#3d4a1f"],
   "objects-husky-jerseys": ["#e8d9c0", "#4a3222"],
   "place": ["#efe7da", "#6b3a1a"],
-  "speculate-rewear": ["#dfe5ee", "#22385c"],
+  "speculate-loose-ends": ["#dfe5ee", "#22385c"],
 };
 
 // Process write-up shown on each project's page. Separate paragraphs with a blank line ("\n\n").
@@ -172,6 +181,6 @@ const descriptions = {
     "Three layered wood jerseys made for the Northeastern Women's Volleyball coaches: McGourn, Parkhurst and Snyder. Each one carries a name and the Husky, built up in layers so the stripes and lettering stand out from the jersey.\n\nI started with proposal sketches for a wall fixture, a shelf and a decorative gift, and chose the gift. From there I sketched the jerseys by hand and digitally, tested the idea in paper and cardboard, then drew the final pieces in Illustrator, laser cut and engraved them, and layered and glued them together. The video at the end walks through the whole process.",
   "place":
     "A park in fall, rebuilt in virtual reality from 3D scans. The prompt asked whether a \"place\" can exist in virtual space, and to recreate the essence of one by collaging scanned objects together in VR.\n\nTwo questions from the brief got me started: which places I had experienced directly and personally, and what physical features exist in them. I was also thinking about what in my surroundings could actually be scanned well. I wanted a place with distinct features, colors and an overall feel, which led me to fall as my starting point: I could scan leaves, trees and more. To make it a place and not just a season, I made it a park, scanning the things a park usually has, like benches and trash cans.",
-  "speculate-rewear":
-    "ReWear is a clothing drop from a speculative future where fashion stops making anything new. Every piece is one of a kind, reworked from thrifted clothes that would otherwise be thrown out, and each one names the person who reworked it.\n\nThe prompt asked us to use speculative design to dream up an alternative to how things work now. What I'm critiquing is fast fashion: its constant new production, the waste it creates and the way it makes everyone dress the same. Less than 1% of used clothing is recycled back into new clothing, and thrifting alone only resells clothes without reimagining them. Reworking whole garments skips those losses.\n\nThe pathway to reality already exists in thrift flips, custom resellers and makers who rework secondhand clothes; ReWear imagines that becoming the main way fashion works. What I want viewers to understand: a drop can feel new and exciting while being built entirely from what already exists.",
+  "speculate-loose-ends":
+    "Clothes rarely get thrown away because they're finished. They get thrown away because of a rip, a bad fit or a trend moving on, and because most people don't have the skills, tools or community to rework them. Less than 1% of used clothing is recycled back into new clothing (Dissanayake & Weerasinghe, 2021).\n\nThese jeans had already been resold once at 2nd Street. Thrifting kept them in circulation, but it didn't change them. Each rip, the reason they could be discarded, becomes the place they take root and stay. The cuffs fix the length without cutting anything, solving another common reason clothes get tossed.\n\nThe two layers matter most. My white roots and my friend's red, blue and black show that design can happen with people, not just for them (Spinuzzi, 2005). The future of fashion I'm imagining isn't faster. It's slower, shared and repairable.",
 };
