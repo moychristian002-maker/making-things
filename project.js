@@ -165,7 +165,7 @@ if (p.booklet) sections.appendChild(makeBooklet({ label: p.bookletLabel || "the 
 // single page on the right. Turning flips one page over the spine: the right page going
 // forward, the left page going back. Turn with the arrows, by clicking the left or right
 // page, with the arrow keys, or by swiping.
-function makeBooklet({ label, pages, pair = false, pdf, note }) {
+function makeBooklet({ label, pages, pair = false, pdf, pdfLabel = "read the full essay (PDF)", note }) {
   const wrap = document.createElement("section");
   wrap.className = pair ? "booklet book" : "booklet";
   const touch = matchMedia("(hover: none)").matches;
@@ -185,7 +185,7 @@ function makeBooklet({ label, pages, pair = false, pdf, note }) {
       <span class="booklet-count"></span>
       <button class="booklet-next" aria-label="Next page">&rarr;</button>
     </div>
-    ${pdf ? `<p class="booklet-pdf typed"><a href="${src(pdf)}" target="_blank" rel="noopener">read the full essay (PDF) &nearr;</a></p>` : ""}`;
+    ${pdf ? `<p class="booklet-pdf typed"><a href="${src(pdf)}" target="_blank" rel="noopener">${pdfLabel} &nearr;</a></p>` : ""}`;
 
   const stage = wrap.querySelector(".booklet-stage");
   const left = wrap.querySelector(".booklet-half.l");
