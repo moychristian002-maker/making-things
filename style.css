@@ -167,14 +167,15 @@ button { font: inherit; color: inherit; }
 .cover-text p + p { margin-top: 1rem; }
 .cover-go { display: inline-block; margin-top: 2rem; font-size: 1.6rem; text-decoration: none; }
 
-.cover-photos { position: relative; height: min(74vh, 36rem); }
+.cover-photos { position: relative; height: min(84vh, 40rem); }
 .cover-photo { position: absolute; width: 52%; }
 .cover-photo img { aspect-ratio: 3 / 4; object-fit: cover; }
 .cover-photo.one { left: 2%; top: 4%; }
-.cover-photo.two { right: 2%; top: 32%; }
-.cover-note { position: absolute; font-size: 1.4rem; line-height: 1.1; color: var(--ink); }
-.note-one { right: 4%; top: 2%; text-align: left; }
-.note-two { left: 0; bottom: 0; }
+.cover-photo.two { right: 2%; top: 30%; }
+.cover-note { position: absolute; font-size: 1.4rem; line-height: 1.15; color: var(--ink); }
+/* Each note sits in open space with its arrow a clear gap away, pointing at its photo */
+.note-one { right: 0; top: 0.4rem; }
+.note-two { left: 0; bottom: 1.2rem; }
 .cover-arrow {
   position: absolute;
   width: 5.5rem;
@@ -183,8 +184,8 @@ button { font: inherit; color: inherit; }
   -webkit-mask: var(--arrow) no-repeat center / contain;
   mask: var(--arrow) no-repeat center / contain;
 }
-.arrow-one { right: 18%; top: 11%; transform: scaleX(-1) rotate(10deg); }
-.arrow-two { left: 20%; bottom: 7%; transform: rotate(-30deg); }
+.arrow-one { right: 13%; top: 5.4rem; transform: scaleX(-1) rotate(8deg); }
+.arrow-two { left: 12.6rem; bottom: 1.6rem; width: 4.6rem; transform: rotate(-32deg); }
 
 /* ---------- Section headings: a typed step + a handwritten label ---------- */
 .section { max-width: 74rem; margin: 0 auto; padding: 5rem clamp(1rem, 4vw, 2.5rem) 2rem; }
@@ -443,7 +444,10 @@ button { font: inherit; color: inherit; }
 @media (max-width: 860px) {
   .cover, .article-top { grid-template-columns: minmax(0, 1fr); }
   .cover { min-height: 0; padding-top: 1rem; }
-  .cover-photos { height: 26rem; max-width: 30rem; width: 100%; justify-self: center; }
+  .cover-photos { height: 29rem; max-width: 30rem; width: 100%; justify-self: center; }
+  .note-two { bottom: 0.2rem; }
+  .arrow-two { display: none; }
+  .arrow-one { top: 4.6rem; }
   .side-by-side, .side-by-side.flip { grid-template-columns: minmax(0, 1fr); }
   .side-by-side.flip .side-text, .side-by-side.flip .side-media { grid-column: 1; grid-row: auto; }
   .side-text { position: static; margin-bottom: 1.6rem; }
@@ -456,9 +460,6 @@ button { font: inherit; color: inherit; }
   .site-header nav { font-size: 1.2rem; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
   .card:nth-child(even) { margin-top: 0; }
-  .cover-photos { height: 26rem; }
-  .note-two { bottom: 0.2rem; }
-  .arrow-two { display: none; }
   .cover-note { font-size: 1.2rem; }
   .notebook { --margin: 0rem; padding-left: 1.25rem; transform: none; }
   .reflect { grid-template-columns: minmax(0, 1fr); }
