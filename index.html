@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christian Moy — Making Things</title>
+  <meta name="description" content="Christian Moy's portfolio for ARTF1111 Making Things, Fall 2026, Northeastern University: process and final work for Flânerie, Objects, Place and Speculate.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antic&family=MuseoModerno:wght@500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261215a">
+  <script>try{var f=JSON.parse(sessionStorage.getItem("mt-page-fade"));if(f){var r=document.documentElement;r.style.setProperty("--page-bg",f[0]);r.style.setProperty("--page-ink",f[1]);r.classList.add("entering")}}catch(e){}</script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#top" class="logo">Christian Moy</a>
+    <nav>
+      <a href="#intro">About</a>
+      <a href="#work">Projects</a>
+      <a href="#reflection">Reflection</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1 class="sr-only">Christian Moy — ARTF1111 Making Things</h1>
+      <div class="hero-strip">
+        <!-- The landing opens with this blurb; the filmstrip takes its place on "(View projects)" (strip.js) -->
+        <div class="intro" id="intro">
+          <span class="intro-label mono">(ARTF1111 Making Things · Fall 2026)</span>
+          <div class="intro-photos">
+            <img src="images/place/scanning-2.jpg" alt="Christian Moy scanning leaves hung from the ceiling" width="1200" height="1600">
+            <img src="images/speculate-rewear/painting-3.jpg" alt="Painting white branches onto a pair of jeans" width="1200" height="1600">
+          </div>
+          <div class="intro-text">
+            <p>This is my portfolio for Making Things at Northeastern University. Over the semester I made four projects, each with a different lab and a different set of tools: a photo journal from walks around Boston, laser-cut wood jerseys, a fall park built from 3D scans in virtual reality, and a pair of reworked jeans from a speculative future.</p>
+            <p>Each project shows its process, from sketches and prototypes to the final images, followed by my reflection on the semester.</p>
+          </div>
+          <button class="intro-go mono" id="intro-go">(View projects &rarr;)</button>
+        </div>
+        <div class="strip-caption" aria-live="polite">
+          <span class="strip-title" id="strip-title"></span>
+          <span class="strip-sub" id="strip-sub"></span>
+        </div>
+        <div class="strip" id="strip" tabindex="0" role="region" aria-roledescription="carousel" aria-label="All projects. Swipe, scroll sideways or use the arrow keys.">
+          <div class="strip-track" id="strip-track"></div>
+        </div>
+      </div>
+      <div class="hero-bottom mono">
+        <a href="#work" class="hb-center">(All projects &darr;)</a>
+        <a href="#reflection" class="hb-blurb">ARTF1111 Making Things, Northeastern University</a>
+        <p class="hb-links">
+          <a href="https://moychristian002-maker.github.io/my-website/">Main portfolio</a>
+          <a href="mailto:moychristian002@gmail.com" title="moychristian002@gmail.com">Email</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <h2 class="section-title"><span class="mono">(02)</span> <span class="mono">Projects</span></h2>
+      <div class="grid" id="project-grid"></div>
+    </section>
+
+    <section id="reflection" class="section">
+      <h2 class="section-title"><span class="mono">(03)</span> <span class="mono">Written reflection</span></h2>
+      <div class="reflection">
+
+        <div class="reflect">
+          <h3 class="mono">Looking back</h3>
+          <div class="reflect-text">
+            <p>This semester took me through four very different ways of making: a camera and a journal, a laser cutter, a VR headset, and a pair of jeans with some paint. Every project started in my sketchbook and ended as something you can page through, hold, walk around in or wear.</p>
+          </div>
+        </div>
+
+        <div class="reflect">
+          <h3 class="mono">How I grew</h3>
+          <div class="reflect-text">
+            <p>I learned to slow down and work through a process instead of jumping straight to the final piece. On the jerseys, I went from paper to cardboard to a first wood version before cutting the finals, and redesigned two of the three in Illustrator along the way. In Flânerie, planning a theme for each walk gave my photos a direction.</p>
+            <p>Speculate pushed me the furthest. I'm used to making things for people; this time the object also had to make an argument. Writing the proposal, placing my ideas on the cone of plausibility and changing my concept after feedback taught me that a piece can be personal and still say something about the world.</p>
+          </div>
+        </div>
+
+        <div class="reflect">
+          <h3 class="mono">What surprised me</h3>
+          <div class="reflect-text">
+            <p>Place. Never have I ever been so confused on a project before. I never thought I'd be working in VR, and it felt daunting, but by the end I had a park built from leaves, trees, a bench and a trash can that I scanned myself. It surprised me that a "place" could be pieced together from objects, and that it could still feel like fall.</p>
+            <p>The laser cutter was the tool I enjoyed most. After the jerseys, I went on to laser-cut Senior Night plaques for the volleyball team on my own.</p>
+          </div>
+        </div>
+
+        <div class="reflect">
+          <h3 class="mono">Things I learned</h3>
+          <div class="reflect-text">
+            <ol class="reflect-list">
+              <li>Shooting on a DSLR (a Canon Rebel, my first "real" camera) and editing in Photoshop.</li>
+              <li>Turning my own handwriting into a font and laying out a journal in InDesign.</li>
+              <li>Drawing templates in Illustrator for the laser cutter, and combining vector cutting with engraving.</li>
+              <li>3D scanning objects and stitching the scans together in Gravity Sketch on a Meta Quest headset.</li>
+              <li>Speculative design: asking "what if," using the cone of plausibility, and giving an idea a pathway to reality.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="reflect">
+          <h3 class="mono">Going forward</h3>
+          <div class="reflect-text">
+            <p>I'm already using what I learned: the Senior Night plaques came straight out of the Objects project. I want to keep reworking thrifted clothes like the ReWear jeans, building on the custom pieces I already make, and to keep prototyping cheaply in paper and cardboard before committing to the final material.</p>
+          </div>
+        </div>
+
+        <div class="reflect">
+          <h3 class="mono">About myself</h3>
+          <div class="reflect-text">
+            <p>I do my best work when I'm making something for someone, like the coaches' jerseys. I also learned that I need to test early: on Place, I wish I had tried Gravity Sketch more before my final iteration, and that's a lesson I want to carry into every project.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="projects.js?v=20261215a"></script>
+  <script src="script.js?v=20261215a"></script>
+  <script src="strip.js?v=20261215a"></script>
+  <script src="fade.js?v=20261215a"></script>
+  <script src="effects.js?v=20261215a"></script>
+</body>
+</html>

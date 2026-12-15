@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Christian Moy — Making Things</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antic&family=MuseoModerno:wght@500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261215a">
+  <script>try{var f=JSON.parse(sessionStorage.getItem("mt-page-fade"));if(f){var r=document.documentElement;r.style.setProperty("--page-bg",f[0]);r.style.setProperty("--page-ink",f[1]);r.classList.add("entering")}}catch(e){}</script>
+</head>
+<body class="project-page">
+  <header class="site-header">
+    <a href="index.html" class="logo">Christian Moy</a>
+    <a href="index.html" class="header-center">(Back)</a>
+    <nav>
+      <a href="index.html#intro">About</a>
+      <a href="index.html#work">Projects</a>
+      <a href="index.html#reflection">Reflection</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="article" id="article">
+      <a href="index.html" class="back">&larr; all projects</a>
+      <div class="article-top">
+        <figure class="article-hero"><img id="hero-img" alt=""></figure>
+        <header class="article-head">
+          <h1 id="title"></h1>
+          <p class="article-sub" id="subtitle"></p>
+        </header>
+      </div>
+      <div class="article-body" id="body"></div>
+      <dl class="article-details" id="details" hidden></dl>
+      <div id="sections"></div>
+      <nav class="article-nav">
+        <a id="prev-link"></a>
+        <a id="next-link"></a>
+      </nav>
+    </article>
+  </main>
+
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" aria-label="Close">&times;</button>
+    <button class="lb-prev" aria-label="Previous image">&lsaquo;</button>
+    <figure>
+      <img id="lb-img" alt="">
+      <video id="lb-video" controls playsinline loop hidden></video>
+      <figcaption><span class="lb-caption" id="lb-caption"></span><span class="lb-count" id="lb-count"></span></figcaption>
+    </figure>
+    <button class="lb-next" aria-label="Next image">&rsaquo;</button>
+  </div>
+
+  <script src="projects.js?v=20261215a"></script>
+  <script src="fade.js?v=20261215a"></script>
+  <script src="project.js?v=20261215a"></script>
+  <script src="effects.js?v=20261215a"></script>
+</body>
+</html>
